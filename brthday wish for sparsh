@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sparsh!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+            color: #333;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff6b6b;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        p {
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+        .message {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #next-page {
+            display: none; /* Hidden initially */
+            margin-top: 50px;
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="first-page">
+        <h1>🎉 Happy Birthday, Sparsh! 🎉</h1>
+        <div class="message">
+            <p>Dear Brother Sparsh,</p>
+            <p>On your special day, I want to wish you all the happiness in the world! May this year bring you endless adventures, good health, and lots of love. You're the best brother anyone could ask for, and I'm so lucky to have you.</p>
+            <p>From your loving brother,<br><strong>Atharv Sharma</strong></p>
+        </div>
+        <button onclick="showNextPage()">Press Here</button>
+    </div>
+    
+    <div id="next-page">
+        <h1>🎂 Wishing You More! 🎂</h1>
+        <div class="message">
+            <p>May be your upcoming year might be happy and full of joy ❤️!</p>
+        </div>
+        <button onclick="blastPoppers()">Celebrate</button>
+    </div>
+    
+    <canvas id="confetti-canvas"></canvas>
+    
+    <script>
+        function showNextPage() {
+            document.getElementById('first-page').style.display = 'none';
+            document.getElementById('next-page').style.display = 'block';
+        }
+
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        function createParticle() {
+            return {
+                x: Math.random() * canvas.width,
+                y: canvas.height / 2, // Start from middle for popper effect
+                vx: (Math.random() - 0.5) * 8, // Faster spread
+                vy: (Math.random() - 0.5) * 8, // Up and down burst
+                color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                size: Math.random() * 8 + 3, // Bigger for popper look
+                life: 100 // Fade out over time
+            };
+        }
+
+        function updateParticles() {
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2; // Gravity
+                p.life -= 2; // Fade
+            });
+            particles = particles.filter(p => p.life > 0);
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.globalAlpha = p.life / 100; // Fade effect
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1; // Reset
+            });
+        }
+
+        function animate() {
+            updateParticles();
+            drawParticles();
+            if (particles.length > 0) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        function blastPoppers() {
+            for (let i = 0; i < 200; i++) { // More particles for a blast
+                particles.push(createParticle());
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
